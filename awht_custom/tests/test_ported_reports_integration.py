@@ -3,6 +3,7 @@
 import unittest
 
 import frappe
+import frappe.desk.query_report
 
 try:
     from frappe.tests import IntegrationTestCase

@@ -9,6 +9,7 @@ from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 PORTED_REPORTS = {
     "branch_financial_exposure": "Branch Financial Exposure",
     "unsold_items": "Unsold Items",
+    "customer_jv_payment_intelligence": "Customer JV Payment Intelligence",
 }
 
 

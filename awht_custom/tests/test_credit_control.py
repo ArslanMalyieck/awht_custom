@@ -1015,6 +1015,11 @@ class TestCreditControl(unittest.TestCase):
                 "ref_doctype": "Stock Ledger Entry",
                 "roles": {"Stock User", "Accounts Manager", "Report User awht"},
             },
+            "customer_jv_payment_intelligence": {
+                "name": "Customer JV Payment Intelligence",
+                "ref_doctype": "Journal Entry",
+                "roles": {"Accounts Manager", "System Manager"},
+            },
         }
         for slug, expected in reports.items():
             name = expected["name"]
