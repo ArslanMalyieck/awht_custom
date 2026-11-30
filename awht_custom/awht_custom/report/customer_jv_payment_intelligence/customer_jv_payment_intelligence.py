@@ -247,9 +247,9 @@ def _rows(matches, jvs, unmatched_payments):
             "customer": jv["customer"],
             "date": jv["date"],
             "jv_name": jv["name"],
-            "lena": jv["amount"],
+            "jv_amount": jv["amount"],
             "payments": _payment_text(match["payments"]),
-            "dena": match["amount"],
+            "matched_amount": match["amount"],
             "balance_status": _matched_status(match),
             "_sort_date": jv["date"],
         })
@@ -261,10 +261,10 @@ def _rows(matches, jvs, unmatched_payments):
             "customer": jv["customer"],
             "date": jv["date"],
             "jv_name": jv["name"],
-            "lena": jv["amount"],
+            "jv_amount": jv["amount"],
             "payments": _("No unreferenced payment nearby"),
-            "dena": 0,
-            "balance_status": _("Lena {0} • Unmatched").format(_money(jv["amount"])),
+            "matched_amount": 0,
+            "balance_status": _("Receivable {0} • Unmatched").format(_money(jv["amount"])),
             "_sort_date": jv["date"],
         })
 
@@ -273,10 +273,10 @@ def _rows(matches, jvs, unmatched_payments):
             "customer": payment["customer"],
             "date": payment["date"],
             "jv_name": "",
-            "lena": 0,
+            "jv_amount": 0,
             "payments": _payment_text([payment]),
-            "dena": payment["amount"],
-            "balance_status": _("Dena {0} • Unapplied receipt").format(_money(payment["amount"])),
+            "matched_amount": payment["amount"],
+            "balance_status": _("Payable {0} • Unapplied receipt").format(_money(payment["amount"])),
             "_sort_date": payment["date"],
         })
 
@@ -311,18 +311,18 @@ def _money(value):
 
 
 def _summary(jvs, matches, unmatched_payments, currency):
-    total_lena = sum(jv["amount"] for jv in jvs)
+    total_receivable = sum(jv["amount"] for jv in jvs)
     matched = sum(match["amount"] for match in matches)
     unapplied = sum(payment["amount"] for payment in unmatched_payments)
-    net = total_lena - matched - unapplied
+    net = total_receivable - matched - unapplied
     return [
-        {"value": total_lena, "label": _("Total Lena"), "datatype": "Currency",
+        {"value": total_receivable, "label": _("Total Receivable"), "datatype": "Currency",
          "currency": currency, "indicator": "Red"},
         {"value": matched, "label": _("Matched Payments"), "datatype": "Currency",
          "currency": currency, "indicator": "Green"},
         {"value": unapplied, "label": _("Unapplied Receipts"), "datatype": "Currency",
          "currency": currency, "indicator": "Orange"},
-        {"value": abs(net), "label": _("Net Lena") if net >= 0 else _("Net Dena"),
+        {"value": abs(net), "label": _("Net Receivable") if net >= 0 else _("Net Payable"),
          "datatype": "Currency", "currency": currency,
          "indicator": "Red" if net >= 0 else "Green"},
     ]
@@ -335,10 +335,11 @@ def _columns():
         {"label": _("Date"), "fieldname": "date", "fieldtype": "Date", "width": 100},
         {"label": _("Debtor JV"), "fieldname": "jv_name", "fieldtype": "Link",
          "options": "Journal Entry", "width": 190},
-        {"label": _("Lena (SAR)"), "fieldname": "lena", "fieldtype": "Currency", "width": 130},
+        {"label": _("JV Receivable (SAR)"), "fieldname": "jv_amount", "fieldtype": "Currency",
+         "width": 140},
         {"label": _("Payment(s)"), "fieldname": "payments", "fieldtype": "Data", "width": 460},
-        {"label": _("Dena / Matched (SAR)"), "fieldname": "dena", "fieldtype": "Currency",
-         "width": 160},
+        {"label": _("Matched Amount (SAR)"), "fieldname": "matched_amount",
+         "fieldtype": "Currency", "width": 160},
         {"label": _("Balance / Status"), "fieldname": "balance_status", "fieldtype": "Data",
          "width": 260},
     ]

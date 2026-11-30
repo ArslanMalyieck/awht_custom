@@ -39,7 +39,7 @@ frappe.query_reports["Customer JV Payment Intelligence"] = {
             label: __("Nearby Date Window (Days)"),
             fieldtype: "Int",
             default: 30,
-            description: __("Payment aur JV ki date is window ke andar honi chahiye"),
+            description: __("Payment date must fall within this window of the JV date"),
         },
         {
             fieldname: "tolerance",
@@ -53,10 +53,10 @@ frappe.query_reports["Customer JV Payment Intelligence"] = {
         value = default_formatter(value, row, column, data);
         if (!data || column.fieldname !== "balance_status") return value;
 
-        if (String(data.balance_status).startsWith("Lena")) {
+        if (String(data.balance_status).startsWith("Receivable")) {
             return `<span class="indicator-pill red">${value}</span>`;
         }
-        if (String(data.balance_status).startsWith("Dena")) {
+        if (String(data.balance_status).startsWith("Payable")) {
             return `<span class="indicator-pill green">${value}</span>`;
         }
         return `<span class="indicator-pill blue">${value}</span>`;

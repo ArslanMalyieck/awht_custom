@@ -768,8 +768,8 @@ frappe.ui.form.on('Sales Invoice', {
         apply_letterhead(frm);
     },
 
-    // Company select hote hi Frappe apna default letter_head set kar deta hai -
-    // isliye company change ke baad bhi humara branch-based letterhead override chalna chahiye
+    // Frappe sets its own default letter head immediately after company selection.
+    // Reapply the branch-based letter head after a company change as well.
     company(frm) {
         apply_letterhead(frm);
     }
@@ -777,7 +777,6 @@ frappe.ui.form.on('Sales Invoice', {
 
 function apply_letterhead(frm) {
 
-    // Submitted/cancelled invoice pr kabhi mat chalao
     if (frm.doc.docstatus !== 0) return;
 
     if (!frm.doc.custom_branch) return;
@@ -790,7 +789,6 @@ function apply_letterhead(frm) {
 
         const branch_norm = normalize(frm.doc.custom_branch);
 
-        // Sirf EXACT match - branch ke naam se letterhead ka naam match hona chahiye
         const match = letterheads.find(lh => normalize(lh.name) === branch_norm);
 
         if (match) {

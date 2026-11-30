@@ -56,7 +56,7 @@ class TestCustomerJVPaymentIntelligence(unittest.TestCase):
         self.assertEqual(matches, [])
         self.assertEqual([row["name"] for row in unmatched], ["PE-1"])
 
-    def test_unmatched_payments_become_dena_rows(self):
+    def test_unmatched_payments_become_payable_rows(self):
         matches, unmatched = report._match_payments(
             [jv("JV-1", "CUST-1", 100, "2026-11-01")],
             [payment("PE-1", "CUST-1", 25, "2026-11-02")],
@@ -65,7 +65,7 @@ class TestCustomerJVPaymentIntelligence(unittest.TestCase):
         rows = report._rows(matches, [jv("JV-1", "CUST-1", 100, "2026-11-01")], unmatched)
         payment_rows = [row for row in rows if not row["jv_name"]]
         self.assertEqual(len(payment_rows), 1)
-        self.assertTrue(payment_rows[0]["balance_status"].startswith("Dena"))
+        self.assertTrue(payment_rows[0]["balance_status"].startswith("Payable"))
 
 
 if __name__ == "__main__":
