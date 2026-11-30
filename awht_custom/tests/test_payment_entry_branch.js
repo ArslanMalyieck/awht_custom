@@ -137,10 +137,12 @@ test("changing branch or party type clears selected party and branch-specific mo
 		docstatus: 0, custom_branch: "DAMMAM VAN", party_type: "Customer",
 		party: "CUST-1", party_name: "Customer One", mode_of_payment: "Cash Damam",
 	});
+	handlers.refresh(form.frm);
 
+	form.frm.doc.custom_branch = "KHAMIS MASHIT";
 	handlers.custom_branch(form.frm);
 	assert.deepEqual(form.values, [["party", ""], ["party_name", ""], ["mode_of_payment", ""]]);
-	assert.deepEqual(plain(form.queries.party.result), { filters: { custom_branch: "DAMMAM VAN" } });
+	assert.deepEqual(plain(form.queries.party.result), { filters: { custom_branch: "KHAMIS MASHIT" } });
 
 	form.values.length = 0;
 	form.frm.doc.party = "CUST-2";
@@ -149,8 +151,28 @@ test("changing branch or party type clears selected party and branch-specific mo
 	assert.deepEqual(form.values, [["party", ""]]);
 	assert.deepEqual(plain(form.queries.party.result), {
 		query: "erpnext.controllers.queries.employee_query",
-		filters: { branch: "DAMMAM VAN" },
+		filters: { branch: "KHAMIS MASHIT" },
 	});
+});
+
+test("first branch selection preserves mapped party and reference data", () => {
+	const handlers = load_payment_entry();
+	const references = [{ reference_doctype: "Expense Claim", reference_name: "EXP-1" }];
+	const form = make_form({
+		docstatus: 0, custom_branch: "", party_type: "Employee",
+		party: "HR-EMP-017", party_name: "Employee One", mode_of_payment: "Cash",
+		references,
+	});
+	handlers.refresh(form.frm);
+
+	form.frm.doc.custom_branch = "MMK SHOP";
+	handlers.custom_branch(form.frm);
+
+	assert.deepEqual(form.values, []);
+	assert.equal(form.frm.doc.party, "HR-EMP-017");
+	assert.equal(form.frm.doc.party_name, "Employee One");
+	assert.equal(form.frm.doc.mode_of_payment, "Cash");
+	assert.deepEqual(form.frm.doc.references, references);
 });
 
 test("party types without a branch field are not filtered", () => {

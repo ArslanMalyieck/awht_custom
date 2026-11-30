@@ -69,13 +69,19 @@ frappe.ui.form.on('Payment Entry', {
     },
 
     custom_branch(frm) {
-        if (frm.doc.party || frm.doc.party_name) {
-            frm.set_value('party', '');
-            frm.set_value('party_name', '');
+        const previous_branch = frm.__awht_payment_branch;
+        const branch = frm.doc.custom_branch;
+
+        if (previous_branch && branch && previous_branch !== branch) {
+            if (frm.doc.party || frm.doc.party_name) {
+                frm.set_value('party', '');
+                frm.set_value('party_name', '');
+            }
+            if (frm.doc.mode_of_payment) {
+                frm.set_value('mode_of_payment', '');
+            }
         }
-        if (frm.doc.mode_of_payment) {
-            frm.set_value('mode_of_payment', '');
-        }
+        frm.__awht_payment_branch = branch;
         setup_branch_filters(frm);
     },
 
@@ -88,6 +94,9 @@ frappe.ui.form.on('Payment Entry', {
 });
 
 function setup_branch_filters(frm) {
+    if (frm.__awht_payment_branch === undefined) {
+        frm.__awht_payment_branch = frm.doc.custom_branch;
+    }
     setup_party_branch_filter(frm);
     setup_mode_of_payment_filter(frm);
 }
