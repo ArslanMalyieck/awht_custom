@@ -35,55 +35,30 @@ frappe.query_reports["Customer JV Payment Intelligence"] = {
             options: "Branch",
         },
         {
-            fieldname: "match_window_days",
-            label: __("Match Window (Days)"),
+            fieldname: "date_window",
+            label: __("Nearby Date Window (Days)"),
             fieldtype: "Int",
             default: 30,
-            description: __("Maximum date gap for suggested JV-to-payment matches"),
+            description: __("Payment aur JV ki date is window ke andar honi chahiye"),
         },
         {
-            fieldname: "amount_tolerance",
-            label: __("Amount Tolerance"),
+            fieldname: "tolerance",
+            label: __("Amount Tolerance (SAR)"),
             fieldtype: "Currency",
             default: 1,
-            description: __("Rounding tolerance for amount matching"),
-        },
-        {
-            fieldname: "show_suggestions",
-            label: __("Show AI Suggested Matches"),
-            fieldtype: "Check",
-            default: 1,
-        },
-        {
-            fieldname: "only_exceptions",
-            label: __("Only Unreconciled / Partial Rows"),
-            fieldtype: "Check",
-            default: 0,
         },
     ],
 
     formatter: function (value, row, column, data, default_formatter) {
         value = default_formatter(value, row, column, data);
-        if (!data) return value;
+        if (!data || column.fieldname !== "balance_status") return value;
 
-        if (column.fieldname === "confidence" && data.confidence) {
-            const color = data.confidence >= 90 ? "green" : data.confidence >= 75 ? "orange" : "gray";
-            return `<span class="indicator-pill ${color}">${value}</span>`;
+        if (String(data.balance_status).startsWith("Lena")) {
+            return `<span class="indicator-pill red">${value}</span>`;
         }
-        if (column.fieldname === "row_status") {
-            const colors = {
-                Reconciled: "green",
-                Allocated: "green",
-                "Partially Reconciled": "orange",
-                "Partially Allocated": "orange",
-                Unallocated: "red",
-                Unreconciled: "red",
-                "Allocated Elsewhere": "gray",
-                "Credit / No Receivable": "blue",
-                Matched: "blue",
-            };
-            return `<span class="indicator-pill ${colors[data.row_status] || "gray"}">${value}</span>`;
+        if (String(data.balance_status).startsWith("Dena")) {
+            return `<span class="indicator-pill green">${value}</span>`;
         }
-        return value;
+        return `<span class="indicator-pill blue">${value}</span>`;
     },
 };
