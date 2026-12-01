@@ -141,7 +141,12 @@ test("changing branch or party type clears selected party and branch-specific mo
 
 	form.frm.doc.custom_branch = "KHAMIS MASHIT";
 	handlers.custom_branch(form.frm);
-	assert.deepEqual(form.values, [["party", ""], ["party_name", ""], ["mode_of_payment", ""]]);
+	assert.deepEqual(form.values, [
+		["party", ""],
+		["party_name", ""],
+		["mode_of_payment", ""],
+		["custom_customer_outstanding_balance", 0],
+	]);
 	assert.deepEqual(plain(form.queries.party.result), { filters: { custom_branch: "KHAMIS MASHIT" } });
 
 	form.values.length = 0;
@@ -168,7 +173,7 @@ test("first branch selection preserves mapped party and reference data", () => {
 	form.frm.doc.custom_branch = "MMK SHOP";
 	handlers.custom_branch(form.frm);
 
-	assert.deepEqual(form.values, []);
+	assert.deepEqual(form.values, [["custom_customer_outstanding_balance", null]]);
 	assert.equal(form.frm.doc.party, "HR-EMP-017");
 	assert.equal(form.frm.doc.party_name, "Employee One");
 	assert.equal(form.frm.doc.mode_of_payment, "Cash");

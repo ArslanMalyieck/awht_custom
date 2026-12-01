@@ -178,6 +178,31 @@ CUSTOM_FIELDS = {
             "fieldtype": "Link", "options": "Branch", "insert_after": "mode_of_payment",
             "reqd": 1,
         },
+        {
+            "fieldname": "custom_customer_outstanding_balance",
+            "label": "Customer Outstanding Balance",
+            "fieldtype": "Data", "insert_after": "party_name",
+        },
+        {
+            "fieldname": "custom_section_break_v95zo", "label": "",
+            "fieldtype": "Section Break", "insert_after": "base_received_amount_after_tax",
+        },
+        {
+            "fieldname": "custom_last_payment_amount",
+            "label": "Last Payment Amount",
+            "fieldtype": "Currency", "insert_after": "custom_section_break_v95zo",
+        },
+        {
+            "fieldname": "custom_last_mode_of_payment",
+            "label": "Last Mode of Payment",
+            "fieldtype": "Link", "options": "Mode of Payment",
+            "insert_after": "custom_last_payment_amount",
+        },
+        {
+            "fieldname": "custom_last_payment_date",
+            "label": "Last Payment Date",
+            "fieldtype": "Date", "insert_after": "custom_last_mode_of_payment",
+        },
     ],
     "Item": [
         {
@@ -218,6 +243,10 @@ CUSTOM_FIELDS = {
         {
             "fieldname": "custom_branch", "label": "Branch",
             "fieldtype": "Link", "options": "Branch", "insert_after": "company",
+        },
+        {
+            "fieldname": "custom_outstanding", "label": "Outstanding",
+            "fieldtype": "Data", "insert_after": "customer_name",
         },
         {
             "fieldname": "company_cr", "label": "Company CR",

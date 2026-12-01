@@ -46,9 +46,22 @@ class TestAppSetup(unittest.TestCase):
         self.assertEqual({field["fieldname"] for field in fields["Item"]},
                          {"balance", "cost_price", "item_supplier_code",
                           "custom_is_head_office_only", "custom_is_khamis_only"})
-        self.assertEqual({field["fieldname"] for field in fields["Payment Entry"]}, {"custom_branch"})
+        self.assertEqual(
+            {field["fieldname"] for field in fields["Payment Entry"]},
+            {
+                "custom_branch",
+                "custom_customer_outstanding_balance",
+                "custom_section_break_v95zo",
+                "custom_last_payment_amount",
+                "custom_last_mode_of_payment",
+                "custom_last_payment_date",
+            },
+        )
         self.assertEqual({field["fieldname"] for field in fields["POS Invoice"]}, {"custom_branch", "update_stock"})
-        self.assertEqual({field["fieldname"] for field in fields["Sales Invoice"]}, {"company_cr", "custom_customer_cr"})
+        self.assertEqual(
+            {field["fieldname"] for field in fields["Sales Invoice"]},
+            {"custom_outstanding", "company_cr", "custom_customer_cr"},
+        )
         self.assertEqual({field["fieldname"] for field in fields["Stock Entry Detail"]}, {"salesman_price", "old_price"})
         self.assertEqual({field["fieldname"] for field in fields["Material Request Item"]}, {"salesman_price", "old_price"})
         self.assertEqual({field["fieldname"] for field in fields["Sales Invoice Item"]},

@@ -62,10 +62,17 @@ let mode_names_promise = null;
 frappe.ui.form.on('Payment Entry', {
     onload(frm) {
         setup_branch_filters(frm);
+        refresh_customer_outstanding(frm);
+        refresh_last_payment_details(frm);
     },
 
     refresh(frm) {
         setup_branch_filters(frm);
+    },
+
+    party(frm) {
+        refresh_customer_outstanding(frm);
+        refresh_last_payment_details(frm);
     },
 
     custom_branch(frm) {
@@ -83,6 +90,7 @@ frappe.ui.form.on('Payment Entry', {
         }
         frm.__awht_payment_branch = branch;
         setup_branch_filters(frm);
+        refresh_customer_outstanding(frm);
     },
 
     party_type(frm) {
@@ -230,6 +238,66 @@ function get_party_branch_field(party_type) {
 
 function normalize(value) {
     return (value || '').toLowerCase().replace(/\s+/g, '').replace(/-/g, '');
+}
+
+function refresh_customer_outstanding(frm) {
+    if (frm.doc.party_type !== 'Customer') {
+        frm.set_value('custom_customer_outstanding_balance', null);
+        return;
+    }
+    if (!frm.doc.party || !frm.doc.company) {
+        frm.set_value('custom_customer_outstanding_balance', 0);
+        return;
+    }
+
+    const party = frm.doc.party;
+    const branch = frm.doc.custom_branch;
+    frappe.call({
+        method: 'awht_custom.operations.payment_entry.get_customer_outstanding',
+        args: {
+            customer: party,
+            company: frm.doc.company,
+            branch,
+        },
+        callback(r) {
+            if (frm.doc.party !== party || frm.doc.custom_branch !== branch) return;
+            if (!r.exc && r.message !== undefined) {
+                frm.set_value('custom_customer_outstanding_balance', r.message);
+            }
+        },
+    });
+}
+
+function refresh_last_payment_details(frm) {
+    if (!frm.doc.party || !frm.doc.party_type || !frm.doc.company) {
+        frm.set_value('custom_last_payment_amount', null);
+        frm.set_value('custom_last_mode_of_payment', null);
+        frm.set_value('custom_last_payment_date', null);
+        return;
+    }
+
+    const party = frm.doc.party;
+    const party_type = frm.doc.party_type;
+    frappe.call({
+        method: 'awht_custom.operations.payment_entry.get_last_payment_details',
+        args: {
+            party_type,
+            party,
+            company: frm.doc.company,
+        },
+        callback(r) {
+            if (frm.doc.party !== party || frm.doc.party_type !== party_type) return;
+            if (!r.message) {
+                frm.set_value('custom_last_payment_amount', null);
+                frm.set_value('custom_last_mode_of_payment', null);
+                frm.set_value('custom_last_payment_date', null);
+                return;
+            }
+            frm.set_value('custom_last_payment_amount', r.message.paid_amount || 0);
+            frm.set_value('custom_last_mode_of_payment', r.message.mode_of_payment || null);
+            frm.set_value('custom_last_payment_date', r.message.posting_date || null);
+        },
+    });
 }
 
 })();

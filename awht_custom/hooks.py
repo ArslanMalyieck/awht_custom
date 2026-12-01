@@ -18,7 +18,11 @@ doctype_js = {
     "Stock Entry": "public/js/stock_entry_combined.js",
     "Material Request": "public/js/material_request_combined.js",
     "Customer": "public/js/customer.js",
-    "Sales Invoice": ["public/js/branch_item_visibility.js", "public/js/sales_invoice_combined.js"],
+    "Sales Invoice": [
+        "public/js/branch_item_visibility.js",
+        "public/js/sales_invoice_combined.js",
+        "public/js/sales_invoice_customer_balance.js",
+    ],
     "BOM": "public/js/legacy_bom.js",
     "Delivery Note": ["public/js/branch_item_visibility.js", "public/js/legacy_delivery_note.js"],
     "Expense Claim": "public/js/legacy_expense_claim.js",
