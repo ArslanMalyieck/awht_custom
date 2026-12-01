@@ -4,6 +4,7 @@ from frappe.utils import flt
 
 @frappe.whitelist()
 def get_last_payment_details(party_type, party, company):
+    frappe.has_permission("Payment Entry", "read", throw=True)
     if not party or not party_type or not company:
         return {}
     last_payment = frappe.db.sql(
@@ -40,6 +41,7 @@ def get_user_branch_context(company):
 
 @frappe.whitelist()
 def get_paid_from_account(company, branch):
+    frappe.has_permission("Account", "read", throw=True)
     if not branch:
         return None
     branch = branch.strip()
@@ -63,6 +65,8 @@ def get_paid_from_account(company, branch):
 
 @frappe.whitelist()
 def get_customer_outstanding(customer, company, branch=None):
+    frappe.has_permission("Customer", "read", throw=True)
+    frappe.has_permission("GL Entry", "read", throw=True)
     if not customer or not company:
         return 0.0
     query = """

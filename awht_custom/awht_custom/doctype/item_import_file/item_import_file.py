@@ -17,6 +17,7 @@ from frappe import _
 def enqueue_import(docname):
 	"""Called by client/button — enqueue the processing job so it runs in background."""
 	doc = frappe.get_doc("Item Import File", docname)
+	doc.check_permission("write")
 	if doc.status in ("Queued", "Processing"):
 		frappe.throw(_("This import is already queued or processing."))
 	doc.db_set("status", "Queued")

@@ -14,6 +14,7 @@ def update_salesman_price(doc, method=None):
 
 @frappe.whitelist()
 def get_last_transfer_rate(item_code, from_warehouse, to_warehouse):
+    frappe.has_permission("Stock Entry", "read", throw=True)
     rate = frappe.db.sql(
         """
         SELECT sed.salesman_price
@@ -35,6 +36,9 @@ def get_last_transfer_rate(item_code, from_warehouse, to_warehouse):
 
 @frappe.whitelist()
 def make_stock_entry_from_quotation(source_name, target_doc=None):
+    frappe.has_permission("Quotation", "read", throw=True)
+    frappe.has_permission("Stock Entry", "create", throw=True)
+
     def update_item(source, target, source_parent):
         target.item_code = source.item_code
         target.item_name = source.item_name
@@ -61,6 +65,7 @@ def make_stock_entry_from_quotation(source_name, target_doc=None):
 
 @frappe.whitelist()
 def get_quotation_items(quotations):
+    frappe.has_permission("Quotation", "read", throw=True)
     if isinstance(quotations, str):
         quotations = json.loads(quotations)
     return frappe.get_all(
@@ -72,6 +77,7 @@ def get_quotation_items(quotations):
 
 @frappe.whitelist()
 def get_sales_order_items(sales_orders):
+    frappe.has_permission("Sales Order", "read", throw=True)
     if isinstance(sales_orders, str):
         sales_orders = json.loads(sales_orders)
     return frappe.get_all(

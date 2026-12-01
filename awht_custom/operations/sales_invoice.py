@@ -4,6 +4,8 @@ from frappe.utils import flt
 
 @frappe.whitelist()
 def get_or_create_customer_price_list(customer):
+    frappe.has_permission("Customer", "write", throw=True)
+    frappe.has_permission("Price List", "create", throw=True)
     customer_doc = frappe.get_doc("Customer", customer)
     if customer_doc.default_price_list:
         return customer_doc.default_price_list
@@ -19,6 +21,9 @@ def get_or_create_customer_price_list(customer):
 
 @frappe.whitelist()
 def recreate_item_price(item_code, price_list, rate, uom=None):
+    frappe.has_permission("Item", "read", throw=True)
+    frappe.has_permission("Item Price", "create", throw=True)
+    frappe.has_permission("Item Price", "delete", throw=True)
     filters = {"item_code": item_code, "price_list": price_list}
     if uom:
         filters["uom"] = uom
@@ -36,6 +41,8 @@ def recreate_item_price(item_code, price_list, rate, uom=None):
 
 @frappe.whitelist()
 def get_customer_outstanding(customer, company, branch=None):
+    frappe.has_permission("Customer", "read", throw=True)
+    frappe.has_permission("GL Entry", "read", throw=True)
     if not customer or not company:
         return 0.0
     query = """
