@@ -1108,7 +1108,8 @@ class TestCreditControl(unittest.TestCase):
             self.assertEqual(meta["report_name"], name)
             self.assertEqual(meta["module"], "AWHT Custom")
             self.assertEqual(meta["ref_doctype"], expected["ref_doctype"])
-            self.assertEqual(meta["prepared_report"], 0)
+            expected_prepared = 1 if name == "General Ledger" else 0
+            self.assertEqual(meta["prepared_report"], expected_prepared)
             self.assertEqual({entry["role"] for entry in meta["roles"]}, expected["roles"])
             self.assertIn(f'frappe.query_reports["{name}"]', (root / f"report/{slug}/{slug}.js").read_text())
             for extension in ("py", "js", "json"):
