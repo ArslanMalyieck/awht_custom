@@ -67,6 +67,9 @@ pdf_body_html = "awht_custom.visibility.print_filter.pdf_body_html"
 extend_doctype_class = {
     "File": ["awht_custom.visibility.file_filter.PreparedReportFileMixin"],
 }
+override_doctype_class = {
+    "POS Invoice": "awht_custom.operations.pos_invoice.AWHT_POSInvoice",
+}
 has_permission = {
     "File": "awht_custom.visibility.file_filter.has_file_permission",
 }
@@ -88,9 +91,11 @@ after_install = [
     "awht_custom.install.setup",
     "awht_custom.install.sync_ported_reports",
     "awht_custom.install.sync_ported_print_formats",
+    "awht_custom.install.sync_ported_ui",
 ]
 after_migrate = [
     "awht_custom.install.setup",
     "awht_custom.install.sync_ported_reports",
     "awht_custom.install.sync_ported_print_formats",
+    "awht_custom.install.sync_ported_ui",
 ]

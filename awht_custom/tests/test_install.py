@@ -60,9 +60,9 @@ class TestAppSetup(unittest.TestCase):
 
     def test_ported_report_sync_repairs_missing_or_foreign_ownership(self):
         cases = (
-            (False, None, 17),
+            (False, None, 19),
             (True, "AWHT Custom", 0),
-            (True, "Branch Credit Control", 17),
+            (True, "Branch Credit Control", 19),
         )
         for exists, module, expected in cases:
             with self.subTest(exists=exists, module=module), \

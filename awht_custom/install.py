@@ -6,6 +6,15 @@ import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 
+PORTED_UI_DIRS = (
+    "workspace",
+    "dashboard_chart",
+    "number_card",
+    "module_onboarding",
+    "onboarding_step",
+)
+
+
 PORTED_PRINT_FORMATS = {
     "cash_and_bank_(awht)": "Cash and Bank (AWHT)",
     "sales_invoice_print_(awht)": "Sales Invoice Print (AWHT)",
@@ -20,11 +29,13 @@ PORTED_REPORTS = {
     "customer_balance_with_customer": "Customer Balance With Customer",
     "customer_balannces": "Customer Balannces",
     "customer_jv_payment_intelligence": "Customer JV Payment Intelligence",
+    "customer_ledger_summary": "Customer Ledger Summary",
     "customer_outstanding_report": "Customer Outstanding Report",
     "daily_sales_report": "Daily Sales Report",
     "daily_user_closing": "Daily User Closing",
     "daily_user_closing_time_base": "Daily User Closing Time Base",
     "expense_claim_summary": "Expense Claim Summary",
+    "general_ledger": "General Ledger",
     "sales_and_sales_return": "Sales and Sales Return",
     "sales_order_report": "Sales Order report",
     "soa_awht": "SOA AWHT",
@@ -315,3 +326,26 @@ def sync_ported_print_formats():
             changed = True
     if changed:
         frappe.clear_cache(doctype="Print Format")
+
+
+def sync_ported_ui():
+    """Import AWHT-owned workspaces, charts, cards, and onboarding records."""
+    from frappe.modules.import_file import import_file_by_path
+
+    changed = False
+    base = frappe.get_app_path("awht_custom", "awht_custom")
+    for dirname in PORTED_UI_DIRS:
+        root = os.path.join(base, dirname)
+        if not os.path.isdir(root):
+            continue
+        for current, dirs, files in os.walk(root):
+            dirs[:] = [name for name in dirs if name != "__pycache__"]
+            for filename in files:
+                if not filename.endswith(".json"):
+                    continue
+                import_file_by_path(
+                    os.path.join(current, filename), force=True, ignore_version=True
+                )
+                changed = True
+    if changed:
+        frappe.clear_cache()

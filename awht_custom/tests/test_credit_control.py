@@ -1020,6 +1020,16 @@ class TestCreditControl(unittest.TestCase):
                 "ref_doctype": "Journal Entry",
                 "roles": {"Accounts Manager", "System Manager"},
             },
+            "customer_ledger_summary": {
+                "name": "Customer Ledger Summary",
+                "ref_doctype": "Sales Invoice",
+                "roles": {"Accounts Manager", "Accounts User"},
+            },
+            "general_ledger": {
+                "name": "General Ledger",
+                "ref_doctype": "GL Entry",
+                "roles": {"Accounts User", "Accounts Manager", "Auditor"},
+            },
             "advanced_customer_ledger_summary": {
                 "name": "Advanced Customer ledger Summary",
                 "ref_doctype": "Advance Payment Ledger Entry",
