@@ -87,7 +87,7 @@ frappe.query_reports["Customer Balannces"] = {
 					return;
 				} else {
 					var party = parties[0];
-					var fieldname = erpnext.utils.get_party_name(party_type) || "name";
+					var fieldname = (typeof erpnext !== "undefined" && erpnext.utils && erpnext.utils.get_party_name) ? (erpnext.utils.get_party_name(party_type) || "name") : "name";
 					frappe.db.get_value(party_type, party, fieldname, function (value) {
 						frappe.query_report.set_filter_value("party_name", value[fieldname]);
 					});
@@ -141,7 +141,7 @@ frappe.query_reports["Customer Balannces"] = {
 			fieldname: "presentation_currency",
 			label: __("Currency"),
 			fieldtype: "Select",
-			options: erpnext.get_presentation_currency_list(),
+			options: (typeof erpnext !== "undefined" && erpnext.get_presentation_currency_list) ? erpnext.get_presentation_currency_list() : [""].concat(((frappe.boot && frappe.boot.docs) || []).filter(d => d.doctype === ":Currency").map(d => d.name)),
 		},
 		{
 			fieldname: "cost_center",

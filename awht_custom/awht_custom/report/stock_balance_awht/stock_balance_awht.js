@@ -154,4 +154,4 @@ frappe.query_reports["Stock Balance AWHT"] = {
 	},
 };
 
-erpnext.utils.add_inventory_dimensions("Stock Balance", 8);
+if (typeof erpnext !== "undefined" && erpnext.utils && erpnext.utils.add_inventory_dimensions) { erpnext.utils.add_inventory_dimensions("Stock Balance", 8); }

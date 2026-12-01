@@ -136,4 +136,4 @@ frappe.query_reports["Stock Ledger AWHT"] = {
 	},
 };
 
-erpnext.utils.add_inventory_dimensions("Stock Ledger", 10);
+if (typeof erpnext !== "undefined" && erpnext.utils && erpnext.utils.add_inventory_dimensions) { erpnext.utils.add_inventory_dimensions("Stock Ledger", 10); }
