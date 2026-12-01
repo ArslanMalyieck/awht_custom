@@ -2,7 +2,7 @@
 // For license information, please see license.txt
 
 frappe.query_reports["Stock Balance AWHT"] = {
-	
+
 	filters: [
 		{
 			fieldname: "company",
@@ -155,4 +155,3 @@ frappe.query_reports["Stock Balance AWHT"] = {
 };
 
 erpnext.utils.add_inventory_dimensions("Stock Balance", 8);
-

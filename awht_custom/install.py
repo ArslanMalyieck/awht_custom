@@ -334,18 +334,17 @@ def sync_ported_ui():
 
     changed = False
     base = frappe.get_app_path("awht_custom", "awht_custom")
-    for dirname in PORTED_UI_DIRS:
-        root = os.path.join(base, dirname)
-        if not os.path.isdir(root):
+    for current, dirs, files in os.walk(base):
+        dirs[:] = [name for name in dirs if name != "__pycache__"]
+        relative = os.path.relpath(current, base).split(os.sep)
+        if not any(name in relative for name in PORTED_UI_DIRS):
             continue
-        for current, dirs, files in os.walk(root):
-            dirs[:] = [name for name in dirs if name != "__pycache__"]
-            for filename in files:
-                if not filename.endswith(".json"):
-                    continue
-                import_file_by_path(
-                    os.path.join(current, filename), force=True, ignore_version=True
-                )
-                changed = True
+        for filename in files:
+            if not filename.endswith(".json"):
+                continue
+            import_file_by_path(
+                os.path.join(current, filename), force=True, ignore_version=True
+            )
+            changed = True
     if changed:
         frappe.clear_cache()

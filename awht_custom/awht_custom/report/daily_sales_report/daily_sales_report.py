@@ -14,7 +14,7 @@ def execute(filters=None):
     # Prepare columns for the report
     columns = [
         "Owner", "Branch", "Total Sales Invoices", "Total Sales Invoice Amount",
-        "Total Sales Returns", "Total Sales Return Amount", "Total Expense Claims", 
+        "Total Sales Returns", "Total Sales Return Amount", "Total Expense Claims",
         "Total Expense Claim Amount", "Total Payments", "Total Payment Amount"
     ]
 
@@ -102,13 +102,13 @@ def get_payments(filters):
 # Function to handle dynamic conditions for filters
 def get_conditions(filters, table_name, include_branch=True):
     conditions = []
-    
+
     # Apply filters for Salesperson (owner)
     if filters.get("user"):
         conditions.append("{}.`owner` = '{}'".format(table_name, filters['user']))  # Filter by salesperson (owner)
-    
+
     # Apply filters for Branch (custom_branch) - Only for Sales Invoices, not for Sales Returns, Expense Claims, or Payment Entries
     if include_branch and filters.get("branch"):
         conditions.append("{}.`custom_branch` = '{}'".format(table_name, filters['branch']))  # Filter by branch
-    
+
     return "AND " + " AND ".join(conditions) if conditions else ""

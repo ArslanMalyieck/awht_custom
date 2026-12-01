@@ -17,7 +17,7 @@ def get_columns():
         {"label": "Grand Total", "fieldname": "total", "fieldtype": "Currency", "width": 150},
         {"label": "Total Discount", "fieldname": "discount_amount", "fieldtype": "Currency", "width": 150},
         {"label": "Net Total", "fieldname": "net_total", "fieldtype": "Currency", "width": 150},
-        
+
         {"label": "Invoice Type", "fieldname": "invoice_type", "fieldtype": "Data", "width": 130},
         {"label": "VAT Amount", "fieldname": "vat_amount", "fieldtype": "Currency", "width": 150},
         {"label": "Sum of VAT + Net Total", "fieldname": "grand_total", "fieldtype": "Currency", "width": 150},
@@ -57,29 +57,29 @@ def get_data(filters):
             si.posting_date,
             si.customer,
             c.tax_id,
-            CASE 
+            CASE
                 WHEN si.is_return = 1 THEN -si.total
                 ELSE si.total
             END as total,
 
-            CASE 
+            CASE
                 WHEN si.is_return = 1 THEN -si.net_total
                 ELSE si.net_total
             END as net_total,
 
             si.discount_amount,
 
-            CASE 
+            CASE
                 WHEN si.is_return = 1 THEN 'Return'
                 ELSE 'Sale'
             END as invoice_type,
 
-            CASE 
+            CASE
                 WHEN si.is_return = 1 THEN -si.total_taxes_and_charges
                 ELSE si.total_taxes_and_charges
             END as vat_amount,
 
-            CASE 
+            CASE
                 WHEN si.is_return = 1 THEN -si.grand_total
                 ELSE si.grand_total
             END as grand_total

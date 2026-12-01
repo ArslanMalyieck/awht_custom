@@ -137,4 +137,3 @@ frappe.query_reports["Stock Ledger AWHT"] = {
 };
 
 erpnext.utils.add_inventory_dimensions("Stock Ledger", 10);
-

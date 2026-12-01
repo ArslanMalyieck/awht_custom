@@ -7,14 +7,14 @@ frappe.query_reports["Daily Sales Report"] = {
             "label": __("Owner"),
             "fieldtype": "Link",
             "options": "User",  // Link to the User doctype
-           
+
         },
         {
             "fieldname": "branch",
             "label": __("Branch"),
             "fieldtype": "Link",
             "options": "Branch",  // Link to the Branch doctype
-            
+
         },
         {
             "fieldname": "from_date",

@@ -598,7 +598,7 @@ def calculate_net_cash(branches, from_date, to_date):
     expense_claims = expense_data.expense_claims
 
     vat_on_expense = get_expense_vat(expense_claims)
-    
+
     total_expense = expense_data.get("total", 0)
     expense_payments = get_expense_payments_by_mode(expense_data.expense_claims)
     expense_payment_total = sum(flt(p.amount) for p in expense_payments)
@@ -609,7 +609,7 @@ def calculate_net_cash(branches, from_date, to_date):
     # -----------------------------
     sales_return_total = get_sales_return_total(branches, from_date, to_date)
     sales_return_vat = get_sales_return_vat(branches, from_date, to_date)
-    
+
     sales_return_payments = get_sales_return_payments_by_mode(
         branches, from_date, to_date
     )
@@ -635,7 +635,7 @@ def calculate_net_cash(branches, from_date, to_date):
     # -----------------------------
     # FINAL NET CASH
     # -----------------------------
-    
+
 
     net_cash = (
         cash_sales_payment

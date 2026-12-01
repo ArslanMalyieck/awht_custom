@@ -58,7 +58,7 @@ frappe.query_reports["Expense Claim Summary"] = {
 			// }
 		}
 	],
- 
+
 	"formatter": function (value, row, column, data, default_formatter) {
 		value = default_formatter(value, row, column, data);
 		if (data && data.description && data.description.includes("TOTAL")) {
@@ -71,4 +71,3 @@ frappe.query_reports["Expense Claim Summary"] = {
 		return value;
 	}
 };
- 
