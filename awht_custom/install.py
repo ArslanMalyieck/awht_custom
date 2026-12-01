@@ -6,10 +6,31 @@ import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 
+PORTED_PRINT_FORMATS = {
+    "cash_and_bank_(awht)": "Cash and Bank (AWHT)",
+    "sales_invoice_print_(awht)": "Sales Invoice Print (AWHT)",
+    "test_format_invoice": "Test Format Invoice",
+}
+
+
 PORTED_REPORTS = {
+    "advanced_customer_ledger_summary": "Advanced Customer Ledger Summary",
     "branch_financial_exposure": "Branch Financial Exposure",
-    "unsold_items": "Unsold Items",
+    "branch_wise_customer_balances": "Branch Wise Customer Balances",
+    "customer_balance_with_customer": "Customer Balance With Customer",
+    "customer_balannces": "Customer Balannces",
     "customer_jv_payment_intelligence": "Customer JV Payment Intelligence",
+    "customer_outstanding_report": "Customer Outstanding Report",
+    "daily_sales_report": "Daily Sales Report",
+    "daily_user_closing": "Daily User Closing",
+    "daily_user_closing_time_base": "Daily User Closing Time Base",
+    "expense_claim_summary": "Expense Claim Summary",
+    "sales_and_sales_return": "Sales and Sales Return",
+    "sales_order_report": "Sales Order report",
+    "soa_awht": "SOA AWHT",
+    "stock_balance_awht": "Stock Balance AWHT",
+    "stock_ledger_awht": "Stock Ledger AWHT",
+    "unsold_items": "Unsold Items",
 }
 
 
@@ -101,6 +122,45 @@ CUSTOM_FIELDS = {
             "fieldtype": "Data", "insert_after": "customer_group",
         },
     ],
+    "Account": [
+        {
+            "fieldname": "branch", "label": "Branch",
+            "fieldtype": "Link", "options": "Branch", "insert_after": "account_name",
+            "in_standard_filter": 1,
+        },
+    ],
+    "Journal Entry": [
+        {
+            "fieldname": "is_sale", "label": "Is Sale",
+            "fieldtype": "Check", "default": "0", "insert_after": "voucher_type",
+        },
+    ],
+    "Company": [
+        {
+            "fieldname": "company_cr", "label": "Company Cr",
+            "fieldtype": "Data", "insert_after": "tax_id",
+        },
+        {
+            "fieldname": "expenses_included_in_valuation",
+            "label": "Expenses Included In Valuation",
+            "fieldtype": "Link", "options": "Account", "insert_after": "company_cr",
+            "ignore_user_permissions": 1, "no_copy": 1,
+        },
+        {
+            "fieldname": "expenses_included_in_asset_valuation",
+            "label": "Expenses Included In Asset Valuation",
+            "fieldtype": "Link", "options": "Account",
+            "insert_after": "expenses_included_in_valuation",
+        },
+    ],
+    "Stock Entry": [
+        {
+            "fieldname": "custom_total_salesman_amount",
+            "label": "Total Salesman Amount",
+            "fieldtype": "Currency", "options": "Company:company:default_currency",
+            "insert_after": "get_stock_and_rate",
+        },
+    ],
     "Payment Entry": [
         {
             "fieldname": "custom_branch", "label": "Branch",
@@ -110,9 +170,21 @@ CUSTOM_FIELDS = {
     ],
     "Item": [
         {
+            "fieldname": "balance", "label": "Balance",
+            "fieldtype": "Data", "hidden": 1, "insert_after": "item_name",
+        },
+        {
+            "fieldname": "cost_price", "label": "Cost price",
+            "fieldtype": "Data", "hidden": 1, "insert_after": "balance",
+        },
+        {
+            "fieldname": "item_supplier_code", "label": "Item Supplier Code",
+            "fieldtype": "Data", "insert_after": "cost_price",
+        },
+        {
             "fieldname": "custom_is_head_office_only",
             "label": "Is Head Office Only",
-            "fieldtype": "Check", "insert_after": "cost_price",
+            "fieldtype": "Check", "insert_after": "item_supplier_code",
         },
         {
             "fieldname": "custom_is_khamis_only",
@@ -223,3 +295,23 @@ def sync_ported_reports():
             changed = True
     if changed:
         frappe.clear_cache(doctype="Report")
+
+
+def sync_ported_print_formats():
+    """Import the moved print formats under AWHT Custom ownership."""
+    from frappe.modules.import_file import import_file_by_path
+
+    changed = False
+    for folder, print_format_name in PORTED_PRINT_FORMATS.items():
+        path = frappe.get_app_path(
+            "awht_custom", "awht_custom", "print_format", folder, f"{folder}.json"
+        )
+        if not os.path.exists(path):
+            continue
+        if not frappe.db.exists("Print Format", print_format_name) or frappe.db.get_value(
+            "Print Format", print_format_name, "module"
+        ) != "AWHT Custom":
+            import_file_by_path(path, force=True, ignore_version=True)
+            changed = True
+    if changed:
+        frappe.clear_cache(doctype="Print Format")

@@ -37,6 +37,7 @@ doctype_js = {
 doc_events = {
     "Stock Entry": {
         "before_submit": "awht_custom.credit_control.stock_entry.validate_stock_entry",
+        "validate": "awht_custom.operations.stock_entry.update_salesman_price",
     },
     "Material Request": {
         "before_submit": "awht_custom.credit_control.material_request.validate_material_request",
@@ -86,8 +87,10 @@ override_whitelisted_methods = {
 after_install = [
     "awht_custom.install.setup",
     "awht_custom.install.sync_ported_reports",
+    "awht_custom.install.sync_ported_print_formats",
 ]
 after_migrate = [
     "awht_custom.install.setup",
     "awht_custom.install.sync_ported_reports",
+    "awht_custom.install.sync_ported_print_formats",
 ]

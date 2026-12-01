@@ -1020,6 +1020,76 @@ class TestCreditControl(unittest.TestCase):
                 "ref_doctype": "Journal Entry",
                 "roles": {"Accounts Manager", "System Manager"},
             },
+            "advanced_customer_ledger_summary": {
+                "name": "Advanced Customer ledger Summary",
+                "ref_doctype": "Advance Payment Ledger Entry",
+                "roles": set(),
+            },
+            "branch_wise_customer_balances": {
+                "name": "Branch Wise Customer Balances",
+                "ref_doctype": "GL Entry",
+                "roles": set(),
+            },
+            "customer_balance_with_customer": {
+                "name": "Customer Balance With Customer",
+                "ref_doctype": "GL Entry",
+                "roles": set(),
+            },
+            "customer_balannces": {
+                "name": "Customer Balannces",
+                "ref_doctype": "GL Entry",
+                "roles": set(),
+            },
+            "customer_outstanding_report": {
+                "name": "Customer Outstanding Report",
+                "ref_doctype": "Payment Ledger Entry",
+                "roles": set(),
+            },
+            "daily_sales_report": {
+                "name": "Daily Sales Report",
+                "ref_doctype": "Sales Invoice",
+                "roles": {"Accounts User", "Accounts Manager", "Employee Self Service", "Sales Master Manager"},
+            },
+            "daily_user_closing": {
+                "name": "Daily User Closing",
+                "ref_doctype": "GL Entry",
+                "roles": {"Accounts User", "Accounts Manager", "Auditor"},
+            },
+            "daily_user_closing_time_base": {
+                "name": "Daily User Closing Time Base",
+                "ref_doctype": "GL Entry",
+                "roles": {"Accounts User", "Accounts Manager", "Auditor"},
+            },
+            "sales_and_sales_return": {
+                "name": "Sales and Sales Return",
+                "ref_doctype": "Sales Invoice",
+                "roles": {"Accounts User", "Accounts Manager", "Employee Self Service", "Sales Master Manager"},
+            },
+            "soa_awht": {
+                "name": "SOA AWHT",
+                "ref_doctype": "GL Entry",
+                "roles": {"Accounts User", "Accounts Manager", "Auditor"},
+            },
+            "sales_order_report": {
+                "name": "Sales Order report",
+                "ref_doctype": "Sales Order",
+                "roles": {"Sales User", "Sales Manager", "Maintenance User", "Accounts User", "Stock User"},
+            },
+            "expense_claim_summary": {
+                "name": "Expense Claim Summary",
+                "ref_doctype": "Expense Claim",
+                "roles": {"Expense Approver", "HR User", "HR Manager", "Employee", "Employee Self Service", "Salesman and branches", "AWHT Master"},
+            },
+            "stock_balance_awht": {
+                "name": "Stock Balance AWHT",
+                "ref_doctype": "Stock Ledger Entry",
+                "roles": {"Stock User", "Accounts Manager"},
+            },
+            "stock_ledger_awht": {
+                "name": "Stock Ledger AWHT",
+                "ref_doctype": "Stock Ledger Entry",
+                "roles": {"Stock User", "Accounts Manager"},
+            },
         }
         for slug, expected in reports.items():
             name = expected["name"]

@@ -44,7 +44,8 @@ class TestAppSetup(unittest.TestCase):
         self.assertEqual({field["fieldname"] for field in fields["Address"]}, {"additional_number", "street_name"})
         self.assertEqual({field["fieldname"] for field in fields["Customer"]}, {"phone_number"})
         self.assertEqual({field["fieldname"] for field in fields["Item"]},
-                         {"custom_is_head_office_only", "custom_is_khamis_only"})
+                         {"balance", "cost_price", "item_supplier_code",
+                          "custom_is_head_office_only", "custom_is_khamis_only"})
         self.assertEqual({field["fieldname"] for field in fields["Payment Entry"]}, {"custom_branch"})
         self.assertEqual({field["fieldname"] for field in fields["POS Invoice"]}, {"custom_branch", "update_stock"})
         self.assertEqual({field["fieldname"] for field in fields["Sales Invoice"]}, {"company_cr", "custom_customer_cr"})
@@ -59,9 +60,9 @@ class TestAppSetup(unittest.TestCase):
 
     def test_ported_report_sync_repairs_missing_or_foreign_ownership(self):
         cases = (
-            (False, None, 3),
+            (False, None, 17),
             (True, "AWHT Custom", 0),
-            (True, "Branch Credit Control", 3),
+            (True, "Branch Credit Control", 17),
         )
         for exists, module, expected in cases:
             with self.subTest(exists=exists, module=module), \
