@@ -12,6 +12,7 @@ PORTED_UI_DIRS = (
     "number_card",
     "module_onboarding",
     "onboarding_step",
+    "stock_dashboard",
 )
 
 

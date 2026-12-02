@@ -15,8 +15,14 @@ app_include_js = [
 ]
 
 doctype_js = {
-    "Stock Entry": "public/js/stock_entry_combined.js",
-    "Material Request": "public/js/material_request_combined.js",
+    "Stock Entry": [
+        "public/js/stock_entry_combined.js",
+        "public/js/stock_entry_awht_items.js",
+    ],
+    "Material Request": [
+        "public/js/material_request_combined.js",
+        "public/js/material_request_awht_items.js",
+    ],
     "Customer": "public/js/customer.js",
     "Sales Invoice": [
         "public/js/branch_item_visibility.js",
@@ -89,6 +95,8 @@ override_whitelisted_methods = {
         "awht_custom.visibility.report_filter.enqueue_json_to_csv_conversion",
     "frappe.core.api.file.zip_files": "awht_custom.visibility.file_filter.zip_files",
     "frappe.core.doctype.file.file.zip_files": "awht_custom.visibility.file_filter.zip_files",
+    "erpnext.selling.page.point_of_sale.point_of_sale.get_items":
+        "awht_custom.operations.pos.get_items",
 }
 
 after_install = [
