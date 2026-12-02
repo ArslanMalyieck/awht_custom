@@ -13,7 +13,7 @@
  "label": "Total Incoming Bills",
  "modified": "2026-01-26 12:07:11.273275",
  "modified_by": "Administrator",
- "module": "AWHT Custom",
+ "module": "Accounts",
  "name": "Total Incoming Bills",
  "owner": "Administrator",
  "show_full_number": 0,
