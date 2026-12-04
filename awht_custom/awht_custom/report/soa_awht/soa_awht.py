@@ -8,6 +8,19 @@ def execute(filters=None):
     if not filters:
         filters = {}
 
+    missing = [
+        label
+        for key, label in (
+            ("company", _("Company")),
+            ("customer", _("Customer")),
+            ("from_date", _("From Date")),
+            ("to_date", _("To Date")),
+        )
+        if not filters.get(key)
+    ]
+    if missing:
+        frappe.throw(_("Please set filters: {0}").format(", ".join(missing)))
+
     columns = get_columns()
     data = []
 
