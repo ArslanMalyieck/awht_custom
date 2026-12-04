@@ -276,6 +276,13 @@ def get_expenses_by_account(branches, from_date, to_date, from_time=None, to_tim
 	expenses = {}
 	expense_claims = set()
 
+	if not branches:
+		return frappe._dict({
+			"rows": [],
+			"total": 0,
+			"expense_claims": [],
+		})
+
 	condition, values = get_date_time_condition(from_date, to_date, from_time, to_time, "ec")
 
 	rows = frappe.db.sql(f"""
